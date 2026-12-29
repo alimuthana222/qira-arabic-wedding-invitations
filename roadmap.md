@@ -38,3 +38,8 @@
 - [ ] Public invitations, secure QR check-in, duplicate detection, and staff attribution
 - [ ] Royal analytics and Excel/PDF exports
 - [ ] Expiration automation, production hardening, and end-to-end acceptance tests
+
+## Isolated brand concept
+- [ ] Build /brand-preview with scoped alternate palette, editorial composition, motifs, invitation cards and full preview
+- [ ] Exercise local-only RSVP and mobile/desktop isolation checks
+- [ ] Original uploaded logo placement — waiting for the original file to be re-uploaded

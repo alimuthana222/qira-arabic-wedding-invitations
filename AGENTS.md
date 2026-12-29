@@ -37,3 +37,4 @@ use the editor.
 - Use independent `templates_.$templateId` routing so previews do not render inside the gallery page.
 - Keep timestamp helpers client-safe for display and tests; PostgreSQL must independently enforce editing, expiration, and extension decisions in Phase 2.
 - Keep schema proposals under `docs` only; do not apply them as migrations before explicit security review.
+- Keep the visual-only brand concept under `src/components/brand-preview` with CSS-module-scoped tokens and an independent `/brand-preview` route; do not modify public layouts, global colors, services, or production flows for concept work.

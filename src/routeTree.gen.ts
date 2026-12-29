@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BrandPreviewRouteImport } from './routes/brand-preview'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as TemplatesTemplateIdRouteImport } from './routes/templates_.$templateId'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandPreviewRoute = BrandPreviewRouteImport.update({
+  id: '/brand-preview',
+  path: '/brand-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -56,6 +62,7 @@ const ControlOwnerLoginRoute = ControlOwnerLoginRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/brand-preview': typeof BrandPreviewRoute
   '/pricing': typeof PricingRoute
   '/templates': typeof TemplatesRoute
   '/templates/$templateId': typeof TemplatesTemplateIdRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/brand-preview': typeof BrandPreviewRoute
   '/pricing': typeof PricingRoute
   '/templates': typeof TemplatesRoute
   '/templates/$templateId': typeof TemplatesTemplateIdRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/brand-preview': typeof BrandPreviewRoute
   '/pricing': typeof PricingRoute
   '/templates': typeof TemplatesRoute
   '/templates_/$templateId': typeof TemplatesTemplateIdRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/brand-preview'
     | '/pricing'
     | '/templates'
     | '/templates/$templateId'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/brand-preview'
     | '/pricing'
     | '/templates'
     | '/templates/$templateId'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/brand-preview'
     | '/pricing'
     | '/templates'
     | '/templates_/$templateId'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  BrandPreviewRoute: typeof BrandPreviewRoute
   PricingRoute: typeof PricingRoute
   TemplatesRoute: typeof TemplatesRoute
   TemplatesTemplateIdRoute: typeof TemplatesTemplateIdRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand-preview': {
+      id: '/brand-preview'
+      path: '/brand-preview'
+      fullPath: '/brand-preview'
+      preLoaderRoute: typeof BrandPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  BrandPreviewRoute: BrandPreviewRoute,
   PricingRoute: PricingRoute,
   TemplatesRoute: TemplatesRoute,
   TemplatesTemplateIdRoute: TemplatesTemplateIdRoute,
